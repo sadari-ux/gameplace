@@ -1,0 +1,33 @@
+body { background: #121212; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+#game-container { background: #2c3e50; padding: 20px; border-radius: 15px; width: 420px; text-align: center; position: relative; box-shadow: 0 0 25px rgba(0,0,0,0.6); }
+
+#music-control { position: absolute; top: 10px; right: 10px; z-index: 5; }
+#btn-music { background: rgba(0,0,0,0.5); color: white; border: 1px solid #fff; padding: 5px 10px; cursor: pointer; border-radius: 4px; font-size: 10px; }
+#player { display: none; }
+
+.hp-bar { width: 100%; height: 16px; background: #c0392b; border-radius: 8px; margin: 5px 0; overflow: hidden; border: 2px solid #1a1a1a; }
+#player-hp, #enemy-hp { width: 100%; height: 100%; background: #2ecc71; transition: width 0.3s; }
+.hp-text { font-size: 11px; font-weight: bold; margin-bottom: 5px; color: #ecf0f1; text-shadow: 1px 1px #000; }
+
+#energy-slots { display: flex; gap: 4px; margin: 8px 0; }
+.energy-slot { flex: 1; height: 12px; background: #34495e; border-radius: 2px; border: 1px solid #1a1a1a; }
+.energy-slot.active { background: #3498db; box-shadow: 0 0 8px #3498db; }
+
+#stats-menu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #27ae60; padding: 20px; border-radius: 12px; border: 3px solid white; z-index: 100; min-width: 240px; box-shadow: 0 0 50px #000; }
+.stat-row { display: flex; justify-content: space-between; margin: 12px 0; align-items: center; font-weight: bold; }
+.stat-row button { background: #2c3e50; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+
+#defend-bar { width: 100%; height: 28px; background: #34495e; position: relative; margin: 5px 0; border: 2px solid white; border-radius: 4px; overflow: hidden; }
+.zone { position: absolute; height: 100%; }
+.red-zone { width: 50%; left: 25%; background: #e67e22; opacity: 0.8; }
+.yellow-zone { width: 12%; left: 44%; background: #f1c40f; box-shadow: 0 0 15px #f1c40f; z-index: 2; }
+#indicator { width: 6px; height: 100%; background: white; position: absolute; left: 0; z-index: 3; box-shadow: 0 0 10px #fff; }
+
+.skill-container { display: flex; gap: 5px; margin: 15px 0; justify-content: center; }
+.skill-btn { background: #2980b9; color: white; border: none; padding: 8px; font-size: 11px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+#battle-log { background: #ecf0f1; color: #2c3e50; padding: 12px; border-radius: 6px; margin: 10px 0; min-height: 45px; font-size: 13px; font-weight: bold; }
+.controls button { padding: 10px; margin: 2px; cursor: pointer; border-radius: 5px; border: none; font-weight: bold; min-width: 80px; }
+.primary-btn { background: #e67e22; color: white; width: 100%; padding: 12px; margin-top: 10px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; }
+.close-btn { background: #c0392b; color: white; border: none; padding: 8px; width: 100%; margin-top: 10px; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.boss-text { color: #f1c40f !important; text-shadow: 0 0 8px #f39c12 !important; font-weight: bold; }

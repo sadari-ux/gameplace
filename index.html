@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>RPG Infinite Survivor - Music Update</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <div id="game-container">
+        <div id="music-control">
+            <div id="player"></div>
+            <button onclick="toggleMusic()" id="btn-music">🎵 Bật Nhạc</button>
+        </div>
+
+        <div class="battle-area">
+            <div class="entity">
+                <div class="hp-bar"><div id="enemy-hp"></div></div>
+                <div class="hp-text" id="enemy-hp-text">0 / 0</div>
+                <div class="sprite" id="enemy-sprite">😈</div>
+                <p id="enemy-name">Quái Vật Tầng 1</p>
+            </div>
+            <div class="vs">VS</div>
+            <div class="entity">
+                <p>Hiệp Sĩ</p>
+                <div class="sprite">⚔️</div>
+                <div class="hp-bar"><div id="player-hp"></div></div>
+                <div class="hp-text" id="player-hp-text">0 / 0</div>
+                <div id="energy-slots">
+                    <div class="energy-slot"></div><div class="energy-slot"></div><div class="energy-slot"></div>
+                    <div class="energy-slot"></div><div class="energy-slot"></div><div class="energy-slot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="stats-menu" style="display: none;">
+            <h3 id="level-up-title">LÊN TẦNG!</h3>
+            <p>Điểm còn lại: <b id="stat-points" style="color: #f1c40f;">0</b></p>
+            <div class="stat-row">
+                <span>Máu (+20%): <b id="val-hp-p">0</b></span>
+                <button onclick="upgradeStat('hp')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>Tấn Công (+20%): <b id="val-atk-p">0</b></span>
+                <button onclick="upgradeStat('atk')">+</button>
+            </div>
+            <div class="stat-row">
+                <span>May Mắn (+5% MP): <b id="val-eng-p">0</b></span>
+                <button onclick="upgradeStat('energy')">+</button>
+            </div>
+            <button class="primary-btn" onclick="closeStats()">TIẾP TỤC</button>
+        </div>
+
+        <div id="defend-ui" style="visibility: hidden;">
+            <p style="font-size: 11px; color: #f1c40f;">SPACE để NÉ!</p>
+            <div id="defend-bar">
+                <div class="zone red-zone"></div>
+                <div class="zone yellow-zone"></div>
+                <div id="indicator"></div>
+            </div>
+        </div>
+
+        <div id="inventory-menu" style="display: none;">
+            <h3>TÚI ĐỒ</h3>
+            <div class="item-slot"><span>Bình HP x<span id="hp-count">5</span></span><button onclick="useItem('hp')">Dùng</button></div>
+            <div class="item-slot"><span>Bình MP x<span id="mp-count">5</span></span><button onclick="useItem('mp')">Dùng</button></div>
+            <button onclick="toggleBag()" class="close-btn">Đóng</button>
+        </div>
+
+        <div id="battle-log">Trận đấu bắt đầu!</div>
+
+        <div class="skill-container">
+            <button class="skill-btn" onclick="useSkill('heavy')">Heavy(2)</button>
+            <button class="skill-btn" onclick="useSkill('triple')">Triple(3)</button>
+            <button class="skill-btn" onclick="useSkill('ultimate')">ULTI(6)</button>
+        </div>
+
+        <div class="controls">
+            <button id="btn-attack" onclick="playerAction('attack')">Tấn Công</button>
+            <button id="btn-meditate" onclick="playerAction('meditate')">Thiền</button>
+            <button id="btn-bag" onclick="toggleBag()">Túi Đồ</button>
+            <button id="btn-restart" style="display:none" onclick="restartGame()">Chơi Lại</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
